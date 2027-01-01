@@ -1,4 +1,4 @@
-![Interrupções de energia no Rio de Janeiro](docs/img/banner.svg)
+# Interrupções de energia no Rio de Janeiro
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-ff6f52?style=flat-square&logo=cplusplus&logoColor=white)
 ![Dados: ANEEL](https://img.shields.io/badge/dados-ANEEL-14444e?style=flat-square)
@@ -11,19 +11,56 @@ A etapa atual é o **tratamento dos dados, escrito em C++17**.
 
 ## Como o tratamento funciona
 
-![Etapas: base nacional, leitura paralela, filtro, tratamento, cruzamento e saída](docs/img/fluxo.svg)
-
-![De 8,8 milhões de linhas do país a 729 mil interrupções não programadas no estado](docs/img/funil.svg)
+```mermaid
+flowchart LR
+    A["<b>Base nacional</b><br/>CSV da ANEEL<br/>8.802.960 linhas"] --> B["<b>Leitura paralela</b><br/>um bloco do arquivo<br/>por thread"]
+    B --> C["<b>Filtro</b><br/>Rio de Janeiro<br/>744.467 registros"]
+    C --> D["<b>Tratamento</b><br/>duração, causa<br/>e município"]
+    D --> E["<b>Cruzamento</b><br/>vento do aeroporto<br/>mais próximo"]
+    D --> F[("Base tratada<br/>CSV")]
+    E --> G[("Indicadores<br/>JSON")]
+    classDef etapa fill:#14444e,stroke:#dc6049,stroke-width:2px,color:#ffffff
+    classDef saida fill:#dc6049,stroke:#dc6049,color:#ffffff
+    class A,B,C,D,E etapa
+    class F,G saida
+```
 
 O programa processa o arquivo nacional de 3,4 GB em **1,28 s** com duas threads. Uma versão equivalente em Python, feita só para comparação, levou 21,7 s na mesma máquina e chegou aos mesmos resultados.
 
 ## O que os dados mostram até agora
 
-![Unidades afetadas por dia no estado em 2026](docs/img/serie_diaria.svg)
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"xyChart":{"plotColorPalette":"#dc6049"}}}}%%
+xychart-beta
+    title "Unidades afetadas por mês em 2026, em milhões"
+    x-axis ["jan", "fev", "mar", "abr*", "mai", "jun", "jul", "ago", "set", "out"]
+    y-axis "milhões" 0 --> 9
+    bar [7.22, 8.3, 3.51, 1.6, 2.47, 3.04, 6.58, 4.32, 5.31, 4.72]
+```
 
-![Causas registradas pelas distribuidoras](docs/img/causas.svg)
+\* A Light não tem registros de abril na base. Em julho, um único dia de vendaval, o dia 29, somou 3,2 milhões: 6,9% do total do período.
 
-![Dez municípios com mais unidades afetadas](docs/img/municipios.svg)
+```mermaid
+pie showData
+    title Causas registradas, % das unidades afetadas
+    "Falha de material ou equipamento" : 33.5
+    "Falha na rede, não identificada" : 17.8
+    "Árvore ou vegetação" : 16.3
+    "Meio ambiente, sem detalhe" : 9.2
+    "Vento" : 7.8
+    "Não classificada" : 4.1
+    "Descarga atmosférica" : 3.4
+    "Outras" : 7.9
+```
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"xyChart":{"plotColorPalette":"#dc6049"}}}}%%
+xychart-beta horizontal
+    title "Municípios com mais unidades afetadas, em milhões"
+    x-axis ["Rio de Janeiro", "São Gonçalo", "Duque de Caxias", "Angra dos Reis", "Cabo Frio", "Niterói", "Nova Iguaçu", "Maricá", "Petrópolis", "Araruama"]
+    y-axis "milhões" 0 --> 11
+    bar [10.5, 2.4, 1.8, 1.6, 1.5, 1.5, 1.4, 1.3, 1.3, 1.2]
+```
 
 > [!NOTE]
 > "Unidades afetadas" soma todas as interrupções não programadas. A mesma residência ou comércio conta mais de uma vez se ficou sem energia em mais de uma ocorrência.
@@ -33,10 +70,9 @@ O programa processa o arquivo nacional de 3,4 GB em **1,28 s** com duas threads.
 ```
 ├── src/main.cpp                              tratamento em C++
 ├── third_party/nlohmann/json.hpp             biblioteca para gravar JSON
-├── dados_tratados/
-│   ├── amostra_interrupcoes_rj_2026.csv      1.000 registros sorteados da base tratada
-│   └── indicadores_municipios_2026.json      séries diárias dos 92 municípios
-└── docs/img/                                 imagens deste README
+└── dados_tratados/
+    ├── amostra_interrupcoes_rj_2026.csv      1.000 registros sorteados da base tratada
+    └── indicadores_municipios_2026.json      séries diárias dos 92 municípios
 ```
 
 A base completa, com 744.467 registros, tem 105 MB e passa do limite de arquivo do GitHub. Ela será publicada em [Releases](../../releases). A [amostra](dados_tratados/amostra_interrupcoes_rj_2026.csv) tem as mesmas colunas e pode ser vista direto na página.
