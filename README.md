@@ -30,7 +30,7 @@ O programa processa o arquivo nacional de 3,4 GB em **1,28 s** com duas threads.
 ## O que os dados mostram até agora
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"xyChart":{"plotColorPalette":"#dc6049"}}}}%%
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"plotColorPalette": "#dc6049", "backgroundColor": "transparent", "titleColor": "#8b949e", "xAxisLabelColor": "#8b949e", "xAxisTitleColor": "#8b949e", "xAxisTickColor": "#8b949e", "xAxisLineColor": "#8b949e", "yAxisLabelColor": "#8b949e", "yAxisTitleColor": "#8b949e", "yAxisTickColor": "#8b949e", "yAxisLineColor": "#8b949e"}}}}%%
 xychart-beta
     title "Unidades afetadas por mês em 2026, em milhões"
     x-axis ["jan", "fev", "mar", "abr*", "mai", "jun", "jul", "ago", "set", "out"]
@@ -41,20 +41,16 @@ xychart-beta
 \* A Light não tem registros de abril na base. Em julho, um único dia de vendaval, o dia 29, somou 3,2 milhões: 6,9% do total do período.
 
 ```mermaid
-pie showData
-    title Causas registradas, % das unidades afetadas
-    "Falha de material ou equipamento" : 33.5
-    "Falha na rede, não identificada" : 17.8
-    "Árvore ou vegetação" : 16.3
-    "Meio ambiente, sem detalhe" : 9.2
-    "Vento" : 7.8
-    "Não classificada" : 4.1
-    "Descarga atmosférica" : 3.4
-    "Outras" : 7.9
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"plotColorPalette": "#dc6049", "backgroundColor": "transparent", "titleColor": "#8b949e", "xAxisLabelColor": "#8b949e", "xAxisTitleColor": "#8b949e", "xAxisTickColor": "#8b949e", "xAxisLineColor": "#8b949e", "yAxisLabelColor": "#8b949e", "yAxisTitleColor": "#8b949e", "yAxisTickColor": "#8b949e", "yAxisLineColor": "#8b949e"}}}}%%
+xychart-beta horizontal
+    title "Causas registradas, % das unidades afetadas"
+    x-axis ["Falha de equipamento", "Falha não identificada", "Árvore ou vegetação", "Meio ambiente, sem detalhe", "Vento", "Não classificada", "Descarga atmosférica", "Outras"]
+    y-axis "%" 0 --> 35
+    bar [33.5, 17.8, 16.3, 9.2, 7.8, 4.1, 3.4, 7.9]
 ```
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"xyChart":{"plotColorPalette":"#dc6049"}}}}%%
+%%{init: {"theme": "base", "themeVariables": {"xyChart": {"plotColorPalette": "#dc6049", "backgroundColor": "transparent", "titleColor": "#8b949e", "xAxisLabelColor": "#8b949e", "xAxisTitleColor": "#8b949e", "xAxisTickColor": "#8b949e", "xAxisLineColor": "#8b949e", "yAxisLabelColor": "#8b949e", "yAxisTitleColor": "#8b949e", "yAxisTickColor": "#8b949e", "yAxisLineColor": "#8b949e"}}}}%%
 xychart-beta horizontal
     title "Municípios com mais unidades afetadas, em milhões"
     x-axis ["Rio de Janeiro", "São Gonçalo", "Duque de Caxias", "Angra dos Reis", "Cabo Frio", "Niterói", "Nova Iguaçu", "Maricá", "Petrópolis", "Araruama"]
@@ -67,13 +63,12 @@ xychart-beta horizontal
 
 ## O que há no repositório
 
-```
-├── src/main.cpp                              tratamento em C++
-├── third_party/nlohmann/json.hpp             biblioteca para gravar JSON
-└── dados_tratados/
-    ├── amostra_interrupcoes_rj_2026.csv      1.000 registros sorteados da base tratada
-    └── indicadores_municipios_2026.json      séries diárias dos 92 municípios
-```
+| Arquivo | Conteúdo |
+|---|---|
+| [`src/main.cpp`](src/main.cpp) | Tratamento em C++ |
+| [`dados_tratados/amostra_interrupcoes_rj_2026.csv`](dados_tratados/amostra_interrupcoes_rj_2026.csv) | 1.000 registros sorteados da base tratada |
+| [`dados_tratados/indicadores_municipios_2026.json`](dados_tratados/indicadores_municipios_2026.json) | Séries diárias dos 92 municípios |
+| `third_party/nlohmann/json.hpp` | Biblioteca para gravar JSON |
 
 A base completa, com 744.467 registros, tem 105 MB e passa do limite de arquivo do GitHub. Ela será publicada em [Releases](../../releases). A [amostra](dados_tratados/amostra_interrupcoes_rj_2026.csv) tem as mesmas colunas e pode ser vista direto na página.
 
