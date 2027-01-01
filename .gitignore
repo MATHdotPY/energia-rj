@@ -1,0 +1,5 @@
+aneel_etl
+*.exe
+*.zip
+saida/
+interrupcoes-energia-eletrica-*
